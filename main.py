@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""The Pettiest Line a Program Ever Delivered.
+
+Writes one line (max 140 characters) to /output/entry.txt: the pettiest
+thing a piece of software has ever done to a person. No input, no network,
+no secrets -- the line is baked in, deterministic, and always the same.
+"""
+
+import os
+
+LINE = "The app logged me out, then emailed me to ask why I hadn't been around lately."
+
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    print(LINE)
+
+
+if __name__ == "__main__":
+    main()
